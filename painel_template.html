@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NCM/NBS × cClassTrib · Painel CBS</title>
+<meta name="claude:search" content="Painel visual da reforma tributária que relaciona NCM e NBS aos códigos cClassTrib do IBS e da CBS e mostra se a CBS é 100% tributada, tem redução ou alíquota zero. Permite buscar por NCM, NBS ou cClassTrib. Dados da calculadora oficial da Receita Federal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   SAFFRON AURORA (claro, padrão) · SAFFRON NIGHT (escuro)
+   Tokens de cor no :root; o escuro vale pelo sistema ou pelo data-theme.
+   ===================================================================== */
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+  --bg-0:#f4faf7; --bg-1:#e9f4ef;
+  --glow-a:rgba(255,138,61,.20); --glow-b:rgba(17,133,109,.14); --glow-c:rgba(107,63,196,.08);
+  --grid:rgba(12,66,50,.065); --scan:rgba(255,255,255,.55);
+  --glass:rgba(255,255,255,.72); --line:rgba(12,66,50,.12); --line-2:rgba(12,66,50,.20);
+  --ink:#0b2119; --ink-2:#2f4d43; --ink-3:#5d7b71;
+  --accent:#c23a00; --accent-2:#e8571a; --accent-soft:rgba(194,58,0,.12); --on-accent:#ffffff;
+  --teal:#11856d; --teal-soft:rgba(17,133,109,.14); --cyan:#0a6f93; --violet:#6b3fc4;
+  --c-int:#3d4f86; --c-int-bg:rgba(61,79,134,.10); --c-int-ln:rgba(61,79,134,.30);
+  --c-red:#0a6f93; --c-red-bg:rgba(10,111,147,.10); --c-red-ln:rgba(10,111,147,.30);
+  --c-zero:#0b7a52; --c-zero-bg:rgba(11,122,82,.10); --c-zero-ln:rgba(11,122,82,.30);
+  --c-out:#6b3fc4; --c-out-bg:rgba(107,63,196,.10); --c-out-ln:rgba(107,63,196,.30);
+  --info:#0a6f93; --info-bg:rgba(10,111,147,.08); --info-ln:rgba(10,111,147,.35);
+  --warn:#9a4f00; --warn-bg:rgba(255,160,40,.13); --warn-ln:rgba(255,150,30,.45);
+  --err:#b42318; --err-bg:rgba(220,38,38,.08); --err-ln:rgba(220,38,38,.35);
+  --code:#0b6b57; --th-bg:rgba(12,66,50,.05); --row-hover:rgba(194,58,0,.05);
+  --input-bg:rgba(255,255,255,.86); --chip-bg:rgba(255,255,255,.72); --nav-bg:rgba(244,250,247,.80);
+  --shadow:0 22px 44px -30px rgba(11,33,25,.38), inset 0 1px 0 rgba(255,255,255,.7);
+  --glow:0 0 0 3px var(--accent-soft), 0 12px 30px -14px rgba(194,58,0,.5);
+  --font:'Source Sans 3','Helvetica Neue',Arial,sans-serif;
+  --display:'Orbitron','Source Sans 3',Arial,sans-serif;
+  --mono:'Source Code Pro',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg-0:#030a08; --bg-1:#071512;
+    --glow-a:rgba(255,122,61,.22); --glow-b:rgba(63,224,180,.15); --glow-c:rgba(185,146,255,.12);
+    --grid:rgba(140,255,220,.045); --scan:rgba(255,255,255,.06);
+    --glass:rgba(12,28,23,.62); --line:rgba(140,255,220,.11); --line-2:rgba(140,255,220,.20);
+    --ink:#eefcf6; --ink-2:#b5d2c7; --ink-3:#7c9c91;
+    --accent:#ff7a3d; --accent-2:#ffb547; --accent-soft:rgba(255,122,61,.16); --on-accent:#120a04;
+    --teal:#3fe0b4; --teal-soft:rgba(63,224,180,.14); --cyan:#46d6ff; --violet:#b992ff;
+    --c-int:#b9c6ff; --c-int-bg:rgba(185,198,255,.11); --c-int-ln:rgba(185,198,255,.35);
+    --c-red:#46d6ff; --c-red-bg:rgba(70,214,255,.11); --c-red-ln:rgba(70,214,255,.35);
+    --c-zero:#5cf2b1; --c-zero-bg:rgba(92,242,177,.11); --c-zero-ln:rgba(92,242,177,.35);
+    --c-out:#c9a2ff; --c-out-bg:rgba(201,162,255,.12); --c-out-ln:rgba(201,162,255,.35);
+    --info:#46d6ff; --info-bg:rgba(70,214,255,.08); --info-ln:rgba(70,214,255,.35);
+    --warn:#ffb547; --warn-bg:rgba(255,181,71,.10); --warn-ln:rgba(255,181,71,.42);
+    --err:#ff7a7a; --err-bg:rgba(255,107,107,.10); --err-ln:rgba(255,107,107,.42);
+    --code:#7af5cf; --th-bg:rgba(255,255,255,.03); --row-hover:rgba(255,122,61,.07);
+    --input-bg:rgba(4,14,11,.62); --chip-bg:rgba(255,255,255,.03); --nav-bg:rgba(3,10,8,.72);
+    --shadow:0 30px 60px -34px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.05);
+    --glow:0 0 0 3px rgba(255,122,61,.18), 0 0 34px -6px rgba(255,122,61,.55);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg-0:#030a08; --bg-1:#071512;
+  --glow-a:rgba(255,122,61,.22); --glow-b:rgba(63,224,180,.15); --glow-c:rgba(185,146,255,.12);
+  --grid:rgba(140,255,220,.045); --scan:rgba(255,255,255,.06);
+  --glass:rgba(12,28,23,.62); --line:rgba(140,255,220,.11); --line-2:rgba(140,255,220,.20);
+  --ink:#eefcf6; --ink-2:#b5d2c7; --ink-3:#7c9c91;
+  --accent:#ff7a3d; --accent-2:#ffb547; --accent-soft:rgba(255,122,61,.16); --on-accent:#120a04;
+  --teal:#3fe0b4; --teal-soft:rgba(63,224,180,.14); --cyan:#46d6ff; --violet:#b992ff;
+  --c-int:#b9c6ff; --c-int-bg:rgba(185,198,255,.11); --c-int-ln:rgba(185,198,255,.35);
+  --c-red:#46d6ff; --c-red-bg:rgba(70,214,255,.11); --c-red-ln:rgba(70,214,255,.35);
+  --c-zero:#5cf2b1; --c-zero-bg:rgba(92,242,177,.11); --c-zero-ln:rgba(92,242,177,.35);
+  --c-out:#c9a2ff; --c-out-bg:rgba(201,162,255,.12); --c-out-ln:rgba(201,162,255,.35);
+  --info:#46d6ff; --info-bg:rgba(70,214,255,.08); --info-ln:rgba(70,214,255,.35);
+  --warn:#ffb547; --warn-bg:rgba(255,181,71,.10); --warn-ln:rgba(255,181,71,.42);
+  --err:#ff7a7a; --err-bg:rgba(255,107,107,.10); --err-ln:rgba(255,107,107,.42);
+  --code:#7af5cf; --th-bg:rgba(255,255,255,.03); --row-hover:rgba(255,122,61,.07);
+  --input-bg:rgba(4,14,11,.62); --chip-bg:rgba(255,255,255,.03); --nav-bg:rgba(3,10,8,.72);
+  --shadow:0 30px 60px -34px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.05);
+  --glow:0 0 0 3px rgba(255,122,61,.18), 0 0 34px -6px rgba(255,122,61,.55);
+}
+
+/* ------------------------------ base ------------------------------ */
+*{box-sizing:border-box}
+html{background:var(--bg-0);scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;scrollbar-color:var(--accent) transparent}
+body{
+  margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 var(--font);
+  background-color:var(--bg-0);
+  background-image:
+    radial-gradient(1100px 680px at 6% -12%,var(--glow-a),transparent 62%),
+    radial-gradient(900px 620px at 100% 6%,var(--glow-b),transparent 58%),
+    radial-gradient(820px 720px at 52% 118%,var(--glow-c),transparent 62%),
+    linear-gradient(180deg,var(--bg-1),var(--bg-0));
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 25%,transparent 80%);
+          mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 25%,transparent 80%);
+}
+.wrap{position:relative;z-index:1;max-width:1220px;margin:0 auto;padding:0 18px}
+
+/* ------------------------------ cabeçalho ------------------------------ */
+.hero{position:relative;z-index:1;overflow:hidden;padding-top:30px;padding-bottom:26px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--teal),transparent);opacity:.8}
+.scan{position:absolute;top:0;bottom:0;left:-40%;width:34%;background:linear-gradient(90deg,transparent,var(--scan),transparent);pointer-events:none;animation:scan 9s linear infinite}
+@keyframes scan{from{left:-40%}to{left:110%}}
+.hero-in{display:flex;flex-wrap:wrap;gap:22px 28px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:18px;align-items:center;min-width:0}
+.logo{width:64px;height:64px;flex:0 0 auto;filter:drop-shadow(0 0 14px rgba(255,122,61,.4))}
+.kicker{display:flex;align-items:center;gap:9px;margin:0 0 8px;font:600 12px/1.2 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.kdot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal)}
+h1{margin:0;font:800 clamp(20px,3.3vw,34px)/1.12 var(--display);letter-spacing:.05em;text-transform:uppercase;background:linear-gradient(95deg,var(--accent-2),var(--accent) 40%,var(--teal) 94%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sep{-webkit-text-fill-color:var(--ink-3)}
+.lead{margin:10px 0 0;max-width:640px;color:var(--ink-2);font-size:15px}
+.status-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:9px 15px;border-radius:999px;background:var(--glass);border:1px solid var(--line-2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow);font:600 13.5px var(--font);color:var(--ink-2);transition:box-shadow .25s}
+.pill:focus-within{box-shadow:var(--glow)}
+.pill input[type="date"]{background:transparent;border:0;outline:none;color:var(--ink);font:600 14px var(--mono);cursor:pointer;color-scheme:inherit}
+.dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--teal);color:var(--teal)}
+.dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid currentColor;opacity:0;animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+
+/* ------------------------------ abas ------------------------------ */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--nav-bg);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs-in{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.tabs-in::-webkit-scrollbar{display:none}
+.tabs button{appearance:none;flex:0 0 auto;border:1px solid transparent;background:transparent;color:var(--ink-2);font:600 14px var(--font);padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s,border-color .25s}
+.tabs button:hover{color:var(--ink);border-color:var(--line-2)}
+.tabs button[aria-selected="true"]{color:var(--on-accent);background:linear-gradient(120deg,var(--accent-2),var(--accent));border-color:transparent;box-shadow:0 10px 26px -12px var(--accent)}
+
+/* ------------------------------ conteúdo ------------------------------ */
+main{position:relative;z-index:1;padding-top:26px;padding-bottom:8px}
+section>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.card,.alert{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.glass,.card{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%)}
+.glass::before,.card::before{content:"";position:absolute;left:22px;right:22px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--teal),transparent);opacity:.9;pointer-events:none}
+.card{padding:20px 22px;margin-bottom:16px}
+.card h2,.glass h2{margin:0 0 6px;font:700 14.5px/1.3 var(--display);letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+.card h2.mt{margin-top:26px}
+.sub{margin:0 0 14px;color:var(--ink-3);font-size:13.5px}
+.muted{color:var(--ink-3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.ctrl{padding:20px 22px}
+.ctrl-head{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tag{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);padding:7px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--accent-soft)}
+.tag-2{color:var(--teal);background:var(--teal-soft)}
+.field{position:relative}
+.field label{display:block;margin:0 0 9px;font:600 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.field input,.field select,.toolbar input,.toolbar select{width:100%;font:600 16px var(--font);color:var(--ink);background:var(--input-bg);border:1px solid var(--line-2);border-radius:14px;padding:13px 15px;outline:none;transition:border-color .25s,box-shadow .25s,background .25s}
+.field input::placeholder,.toolbar input::placeholder{color:var(--ink-3);opacity:.75}
+.field input:focus,.field select:focus,.toolbar input:focus,.toolbar select:focus{border-color:var(--accent);box-shadow:var(--glow)}
+.codigo{font-family:var(--mono)!important;font-size:19px!important;letter-spacing:.08em}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ex button,.chip{appearance:none;font:600 12.5px var(--font);color:var(--ink-2);background:var(--chip-bg);border:1px solid var(--line-2);border-radius:999px;padding:7px 12px;cursor:pointer;transition:all .25s}
+.ex button:hover,.chip:hover{color:var(--ink);border-color:var(--accent);box-shadow:0 0 22px -8px var(--accent);transform:translateY(-1px)}
+.toolbar{display:grid;grid-template-columns:2fr 1fr;gap:14px;align-items:end;padding:18px 20px;margin-bottom:14px}
+.toolbar.one{grid-template-columns:1fr}
+@media (max-width:720px){.toolbar{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 20px -10px var(--accent)}
+.chip[data-cat="integral"][aria-pressed="true"]{color:var(--c-int);border-color:var(--c-int-ln);background:var(--c-int-bg);box-shadow:0 0 20px -10px var(--c-int)}
+.chip[data-cat="reducao"][aria-pressed="true"]{color:var(--c-red);border-color:var(--c-red-ln);background:var(--c-red-bg);box-shadow:0 0 20px -10px var(--c-red)}
+.chip[data-cat="zero"][aria-pressed="true"]{color:var(--c-zero);border-color:var(--c-zero-ln);background:var(--c-zero-bg);box-shadow:0 0 20px -10px var(--c-zero)}
+.chip[data-cat="outro"][aria-pressed="true"]{color:var(--c-out);border-color:var(--c-out-ln);background:var(--c-out-bg);box-shadow:0 0 20px -10px var(--c-out)}
+
+/* ------------------------------ selos e alertas ------------------------------ */
+.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 10px;border-radius:999px;font:600 12.5px/1.25 var(--font);white-space:nowrap;border:1px solid transparent}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;flex:0 0 auto}
+.b-integral{color:var(--c-int);background:var(--c-int-bg);border-color:var(--c-int-ln)}
+.b-reducao{color:var(--c-red);background:var(--c-red-bg);border-color:var(--c-red-ln)}
+.b-zero{color:var(--c-zero);background:var(--c-zero-bg);border-color:var(--c-zero-ln)}
+.b-outro{color:var(--c-out);background:var(--c-out-bg);border-color:var(--c-out-ln)}
+.b-mais{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-ln)}
+.b-mais::before{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}
+.mono{font-family:var(--mono);font-size:13.5px;color:var(--code);white-space:nowrap;letter-spacing:.02em;text-transform:none}
+.alert{position:relative;margin:14px 0;padding:14px 16px 14px 20px;border-radius:16px;border:1px solid var(--line);font-size:14.5px;color:var(--ink-2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.alert::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--bar,var(--info))}
+.a-info{--bar:var(--info);background:var(--info-bg);border-color:var(--info-ln)}
+.a-warn{--bar:var(--warn);background:var(--warn-bg);border-color:var(--warn-ln)}
+.a-err{--bar:var(--err);background:var(--err-bg);border-color:var(--err-ln)}
+
+/* ------------------------------ dados ------------------------------ */
+.kv{display:grid;grid-template-columns:200px 1fr;gap:12px 18px;margin-top:14px;font-size:14.5px}
+.kv>div:nth-child(odd){font:600 11.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding-top:2px}
+.kv>div:nth-child(even){color:var(--ink)}
+@media (max-width:620px){.kv{grid-template-columns:1fr}.kv>div:nth-child(odd){margin-top:8px}}
+.table-wrap{overflow:auto;margin-bottom:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--glass);box-shadow:var(--shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{position:sticky;top:0;z-index:1;text-align:left;padding:13px 14px;font:600 11px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);background:var(--th-bg);border-bottom:1px solid var(--line-2);white-space:nowrap}
+td{padding:12px 14px;vertical-align:top;color:var(--ink-2);border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--row-hover)}
+td small{display:block;margin-top:4px;font-size:12.5px;line-height:1.4;color:var(--ink-3)}
+.more{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:4px 0 24px;color:var(--ink-3);font-size:13.5px}
+.more button{appearance:none;font:700 14px var(--font);color:var(--ink);background:transparent;border:1px solid var(--accent);border-radius:999px;padding:9px 20px;cursor:pointer;transition:background .25s,box-shadow .25s}
+.more button:hover{background:var(--accent-soft);box-shadow:var(--glow)}
+.links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.links li{display:grid;gap:4px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--input-bg);transition:border-color .25s,transform .25s}
+.links li:hover{border-color:var(--accent);transform:translateY(-1px)}
+.links b{font:700 14.5px var(--font);color:var(--ink)}
+.links a{color:var(--cyan);word-break:break-all;text-decoration:none;border-bottom:1px dashed currentColor;width:max-content;max-width:100%}
+.links a:hover{color:var(--accent)}
+
+/* ------------------------------ rodapé e acessibilidade ------------------------------ */
+.foot{position:relative;z-index:1;margin-top:18px;padding:18px 0 34px;color:var(--ink-3);font-size:13px}
+.foot::before{content:"";display:block;height:1px;margin-bottom:18px;background:linear-gradient(90deg,transparent,var(--line-2),transparent)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent-soft);color:var(--ink)}
+[hidden]{display:none!important}
+@media (max-width:520px){.kicker{font-size:11px;letter-spacing:.12em}.hero{padding-top:22px}.logo{width:52px;height:52px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="scan" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="grad-marca" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffb547"/>
+            <stop offset=".55" stop-color="#ff7a3d"/>
+            <stop offset="1" stop-color="#3fe0b4"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="none" stroke="url(#grad-marca)" stroke-width="2.5"/>
+        <path d="M32 15 46.5 23.5v17L32 49 17.5 40.5v-17Z" fill="url(#grad-marca)" opacity=".92"/>
+        <circle cx="32" cy="32" r="3.6" fill="#ffffff" opacity=".95"/>
+      </svg>
+      <div>
+        <p class="kicker"><span class="kdot" aria-hidden="true"></span>Reforma tributária · CBS · IBS</p>
+        <h1>NCM / NBS <span class="sep">×</span> cClassTrib</h1>
+        <p class="lead">Qual cClassTrib usar na nota e qual é o tratamento da CBS, com a base oficial da Receita Federal.</p>
+      </div>
+    </div>
+    <div class="status-row">
+      <label class="pill">Data de referência <input type="date" id="dia"></label>
+      <span class="pill"><span class="dot" aria-hidden="true"></span><span id="pill-base">carregando…</span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Seções do painel">
+  <div class="wrap tabs-in">
+    <button type="button" role="tab" data-tab="consulta" aria-selected="true">Consulta</button>
+    <button type="button" role="tab" data-tab="tabela" aria-selected="false">Tabela NCM/NBS × cClassTrib</button>
+    <button type="button" role="tab" data-tab="catalogo" aria-selected="false">Catálogo cClassTrib</button>
+    <button type="button" role="tab" data-tab="fontes" aria-selected="false">Fontes e atualização</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="sec-consulta">
+    <p class="sub">Digite um NCM ou NBS para ver o cClassTrib aplicável e o tratamento da CBS. Ou digite um cClassTrib para ver a regra e os códigos vinculados.</p>
+    <div class="grid2">
+      <div class="glass ctrl">
+        <div class="ctrl-head"><span class="tag">NCM · 8 dígitos</span><span class="tag tag-2">NBS · 9 dígitos</span></div>
+        <div class="field">
+          <label for="q-ncm">NCM ou NBS</label>
+          <input id="q-ncm" class="codigo" inputmode="numeric" autocomplete="off" placeholder="10063021">
+          <div class="ex" id="ex-ncm"></div>
+        </div>
+      </div>
+      <div class="glass ctrl">
+        <div class="ctrl-head"><span class="tag tag-2">cClassTrib · 6 dígitos</span></div>
+        <div class="field">
+          <label for="q-cl">cClassTrib</label>
+          <input id="q-cl" class="codigo" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="200003">
+          <div class="ex" id="ex-cl"></div>
+        </div>
+      </div>
+    </div>
+    <div class="legend" aria-label="Legenda das categorias">
+      <span class="badge b-integral">100% tributado</span>
+      <span class="badge b-reducao">Com redução</span>
+      <span class="badge b-zero">Alíquota zero</span>
+      <span class="badge b-outro">Regime específico</span>
+    </div>
+    <div id="res-ncm"></div>
+    <div id="res-cl"></div>
+  </section>
+
+  <section id="sec-tabela" hidden>
+    <div class="glass toolbar">
+      <div class="field">
+        <label for="t-busca">Filtrar por código, descrição ou cClassTrib</label>
+        <input id="t-busca" autocomplete="off" placeholder="arroz, 1006, 200003…">
+      </div>
+      <div class="field">
+        <label for="t-tipo">Tipo</label>
+        <select id="t-tipo">
+          <option value="Todos">NCM e NBS</option>
+          <option value="NCM">Somente NCM</option>
+          <option value="NBS">Somente NBS</option>
+        </select>
+      </div>
+    </div>
+    <div class="chips" id="t-cats"></div>
+    <p class="sub" id="tab-sub"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tipo</th><th>Código</th><th>Descrição (anexo)</th><th>cClassTrib</th><th>Tributação CBS</th><th>CST</th><th>Anexo</th><th>Vigência</th></tr></thead>
+        <tbody id="t-corpo"></tbody>
+      </table>
+    </div>
+    <div class="more"><button id="t-mais" type="button">Mostrar mais</button><span id="t-info"></span></div>
+  </section>
+
+  <section id="sec-catalogo" hidden>
+    <div class="glass toolbar one">
+      <div class="field">
+        <label for="c-busca">Filtrar por código ou descrição</label>
+        <input id="c-busca" autocomplete="off" placeholder="medicamento, 6001…">
+      </div>
+    </div>
+    <div class="chips" id="c-cats"></div>
+    <p class="sub" id="cat-sub"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>cClassTrib</th><th>Descrição</th><th>CST</th><th>Tributação CBS</th><th>IBS (UF / Mun.)</th><th>Tipo de alíquota</th><th>Usado com</th><th>Vigência</th></tr></thead>
+        <tbody id="c-corpo"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-fontes" hidden>
+    <div class="grid2">
+      <div class="glass card">
+        <h2>Fontes oficiais</h2>
+        <p class="sub">Confira sempre nas fontes oficiais antes de emitir a nota.</p>
+        <ul class="links">
+          <li><b>Tabela de classificação tributária (cClassTrib e CST)</b><a href="https://consumo.tributos.gov.br/servico/calcular-tributos-consumo/calculadora/classificacoestributarias" target="_blank" rel="noopener">consumo.tributos.gov.br · Receita Federal</a></li>
+          <li><b>Tabela online nos portais de DF-e (SVRS)</b><a href="https://dfe-portal.svrs.rs.gov.br/DFE/TabelaClassificacaoTributaria" target="_blank" rel="noopener">dfe-portal.svrs.rs.gov.br</a></li>
+          <li><b>Informe Técnico IT 2025.002</b><span class="muted">Portal Nacional da NF-e · aba Documentos · opção Diversos</span></li>
+          <li><b>Código-fonte oficial da calculadora</b><a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" rel="noopener">github.com/ReceitaFederal/calculadora-rtc-regime-regular</a></li>
+          <li><b>Lei Complementar 214/2025</b><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">planalto.gov.br</a></li>
+        </ul>
+      </div>
+      <div class="glass card">
+        <h2>Base deste painel</h2>
+        <div class="kv" id="kv-base"></div>
+        <h2 class="mt">Como manter atualizado</h2>
+        <p class="sub">Este painel é um retrato da base oficial no momento em que foi gerado. Ele não se atualiza sozinho. O gerador <b>atualizar_painel.py</b> baixa a versão publicada pela Receita Federal, compara com a execução anterior e, havendo mudança, reconstrói os dados e gera um novo painel. Agende a execução uma vez por dia e publique o arquivo gerado.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Painel consultivo, sem valor oficial.</b> A classificação correta depende da operação, do regime e da legislação vigente. Confirme na tabela oficial antes de emitir a nota. Quando houver mais de uma classificação possível para o mesmo NCM ou NBS, a escolha é do contribuinte, com base na operação.</p>
+  </div>
+</footer>
+
+<script>
+const D = /*__DADOS__*/null || {
+  meta: { gerado_em: '', data_ref_padrao: '2026-01-01', versao_base: '—', data_versao_base: '', descricao_versao: '', sem_dados: true },
+  csts: {}, cltr: {}, ncm: [], ncm_exc: [], nbs: [], nbs_exc: [], ncm_desc: {}, nbs_desc: {}
+};
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const curto = (s, n) => (s && s.length > n ? s.slice(0, n - 1) + '…' : (s || ''));
+const ativo = (ini, fim, d) => (!ini || ini <= d) && (!fim || fim >= d);
+const br = (s) => (s ? String(s).slice(0, 10).split('-').reverse().join('/') : '');
+const vigencia = (ini, fim) => `${br(ini) || '—'} a ${!fim || String(fim) >= '9999' ? 'vigente' : br(fim)}`;
+const numero = (v) => Number(v).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+const digitos = (s) => String(s || '').replace(/\D+/g, '');
+const dataRef = () => $('#dia').value || D.meta.data_ref_padrao;
+const fmtNCM = (c) => (c.length === 8 ? `${c.slice(0, 4)}.${c.slice(4, 6)}.${c.slice(6)}` : (c.length === 6 ? `${c.slice(0, 4)}.${c.slice(4)}` : c));
+const fmtCod = (tipo, c) => (tipo === 'NCM' ? fmtNCM(c) : c);
+const CATS = [['todas', 'Todas'], ['integral', '100% tributado'], ['reducao', 'Com redução'], ['zero', 'Alíquota zero'], ['outro', 'Regime específico']];
+const estado = { tcat: 'todas', ccat: 'todas', tlim: 150 };
+const listaRegras = (tipo) => (tipo === 'NCM' ? D.ncm : D.nbs);
+const listaExc = (tipo) => (tipo === 'NCM' ? D.ncm_exc : D.nbs_exc);
+const cltrAtivo = (cid, d) => { const r = D.cltr[cid]; return !!r && ativo(r.ini, r.fim, d); };
+const descRegra = (tipo, r) => r.txt || (tipo === 'NCM' ? D.ncm_desc[r.cod] : D.nbs_desc[r.cod]) || '';
+const anexoTxt = (r) => (r.anx ? `Anexo ${esc(r.anx)}${r.item ? ', item ' + esc(r.item) : ''}` : '—');
+
+// Tributação da CBS na data: 100% tributado, com redução, alíquota zero ou regime específico
+function cbsDe(cid, d) {
+  const r = D.cltr[cid];
+  const cst = D.csts[r.cst] || { cd: '', desc: '' };
+  const p = r.pct.find((x) => x[0] === 'CBS' && ativo(x[2], x[3], d));
+  const v = p ? Number(p[1]) : null;
+  if (v !== null && v >= 100) return { cat: 'zero', label: 'Alíquota zero (100%)', v, cst };
+  if (v !== null && v > 0) return { cat: 'reducao', label: `Com redução de ${numero(v)}%` + (cst.cd === '515' ? ' · diferimento' : ''), v, cst };
+  if (cst.cd === '000' && (v === null || v === 0)) return { cat: 'integral', label: '100% tributado', v: 0, cst };
+  return { cat: 'outro', label: cst.desc || 'Regime específico', v, cst };
+}
+const badgeCBS = (info) => `<span class="badge b-${info.cat}">${esc(info.label)}</span>`;
+
+// Regras que se aplicam a um código (prefixo), sem as exceções vigentes
+function aplicaveis(tipo, cod, d) {
+  const cands = [], afast = [], vistos = new Set();
+  const exc = listaExc(tipo);
+  for (const r of listaRegras(tipo)) {
+    if (!cod.startsWith(r.cod) || !ativo(r.ini, r.fim, d) || !cltrAtivo(r.cltr, d)) continue;
+    const e = exc.find((x) => x.rid === r.id && cod.startsWith(x.cod) && ativo(x.ini, x.fim, d));
+    if (e) { afast.push({ r, e }); continue; }
+    const chave = r.cod + '|' + D.cltr[r.cltr].cd;
+    if (vistos.has(chave)) continue;
+    vistos.add(chave);
+    cands.push(r);
+  }
+  cands.sort((a, b) => b.cod.length - a.cod.length || D.cltr[a.cltr].cd.localeCompare(D.cltr[b.cltr].cd));
+  return { cands, afast };
+}
+
+function tabelaRegras(tipo, lista, d) {
+  let h = '<div class="table-wrap"><table><thead><tr><th>Regra</th><th>cClassTrib</th><th>Tributação CBS</th><th>Anexo</th><th>Vigência</th></tr></thead><tbody>';
+  lista.forEach((r, i) => {
+    const cl = D.cltr[r.cltr];
+    const info = cbsDe(r.cltr, d);
+    h += `<tr>
+      <td><span class="mono">${esc(fmtCod(tipo, r.cod))}</span>${i === 0 && lista.length > 1 ? ' <span class="badge b-mais">mais específica</span>' : ''}<small>${esc(curto(descRegra(tipo, r), 260))}</small></td>
+      <td><span class="mono">${esc(cl.cd)}</span><small>${esc(cl.desc)}</small></td>
+      <td>${badgeCBS(info)}<small>CST ${esc(info.cst.cd)} · ${esc(info.cst.desc)}</small></td>
+      <td>${anexoTxt(r)}</td>
+      <td>${esc(vigencia(r.ini, r.fim))}</td>
+    </tr>`;
+  });
+  return h + '</tbody></table></div>';
+}
+
+function cardCLTR(id, d) {
+  const r = D.cltr[id];
+  const info = cbsDe(id, d);
+  const pctSig = (sig) => { const p = r.pct.find((x) => x[0] === sig && ativo(x[2], x[3], d)); return p ? `${numero(p[1])}%` : '—'; };
+  const leg = r.leg.map((l) => esc(l[1]) + (l[0] ? ' · ' + esc(l[0]) : '')).join('<br>') || '—';
+  return `<div class="card">
+    <h2><span class="mono">cClassTrib ${esc(r.cd)}</span></h2>
+    <p class="sub">${esc(r.desc)}</p>
+    <div class="kv">
+      <div>Tributação CBS</div><div>${badgeCBS(info)}</div>
+      <div>CST IBS/CBS</div><div>${esc(info.cst.cd)} — ${esc(info.cst.desc)}</div>
+      <div>IBS (UF / Mun.)</div><div>${pctSig('IBSUF')} / ${pctSig('IBSMun')}</div>
+      <div>Tipo de alíquota</div><div>${esc(r.tipo || '—')}</div>
+      <div>Usado com</div><div>${esc(r.nomen || '—')}</div>
+      <div>Vigência</div><div>${esc(vigencia(r.ini, r.fim))}</div>
+      <div>Base legal</div><div>${leg}</div>
+    </div>
+  </div>`;
+}
+
+function renderCodigo(cod) {
+  const el = $('#res-ncm');
+  if (!cod) { el.innerHTML = ''; return; }
+  const d = dataRef();
+  let tipo;
+  if (cod.length === 8) tipo = 'NCM';
+  else if (cod.length === 9) tipo = 'NBS';
+  else { el.innerHTML = `<div class="alert a-info">Digite 8 dígitos para um NCM ou 9 dígitos para uma NBS (já foram digitados ${cod.length}).</div>`; return; }
+  const { cands, afast } = aplicaveis(tipo, cod, d);
+  let h = `<div class="card"><h2>${tipo} <span class="mono">${esc(fmtCod(tipo, cod))}</span></h2><p class="sub">Data de referência ${br(d)}</p>`;
+  if (!cands.length) {
+    h += `<div class="alert a-info">Nenhuma regra de anexo vincula este ${tipo} a um cClassTrib específico nesta data. A regra geral é o <b>cClassTrib 000001</b> (tributação integral, 100%), desde que não haja outro regime aplicável à operação.</div>`;
+    const g = Object.keys(D.cltr).find((id) => D.cltr[id].cd === '000001' && ativo(D.cltr[id].ini, D.cltr[id].fim, d));
+    if (g) h += cardCLTR(g, d);
+  } else {
+    if (cands.length > 1) h += `<div class="alert a-warn">Há ${cands.length} regras possíveis para este código. A primeira é a mais específica (código mais longo), mas o cClassTrib depende da operação e do anexo. Confirme antes de emitir.</div>`;
+    h += tabelaRegras(tipo, cands, d);
+  }
+  if (afast.length) h += `<p class="sub">Exceções vigentes que afastam ${afast.length} regra(s) para este código: ${afast.map((x) => `${esc(fmtCod(tipo, x.r.cod))} → cClassTrib ${esc((D.cltr[x.r.cltr] || {}).cd)}`).join('; ')}.</p>`;
+  if (tipo === 'NBS') h += '<p class="sub">Para serviços, o cClassTrib também depende do indicador de operação (cIndOp). Confirme na calculadora oficial.</p>';
+  el.innerHTML = h + '</div>';
+}
+
+function renderCL(cd) {
+  const el = $('#res-cl');
+  if (!cd) { el.innerHTML = ''; return; }
+  const d = dataRef();
+  if (cd.length !== 6) { el.innerHTML = `<div class="alert a-info">O cClassTrib tem 6 dígitos (já foram digitados ${cd.length}).</div>`; return; }
+  const ids = Object.keys(D.cltr).filter((id) => D.cltr[id].cd === cd);
+  if (!ids.length) { el.innerHTML = `<div class="alert a-err">O cClassTrib ${esc(cd)} não existe na tabela oficial.</div>`; return; }
+  const vig = ids.find((id) => ativo(D.cltr[id].ini, D.cltr[id].fim, d));
+  if (!vig) { el.innerHTML = `<div class="alert a-warn">O cClassTrib ${esc(cd)} não está vigente em ${br(d)}. Vigência: ${ids.map((id) => esc(vigencia(D.cltr[id].ini, D.cltr[id].fim))).join('; ')}.</div>`; return; }
+  let h = cardCLTR(vig, d);
+  const vinc = [];
+  for (const tipo of ['NCM', 'NBS']) {
+    for (const r of listaRegras(tipo)) {
+      if (((D.cltr[r.cltr] || {}).cd) !== cd || !ativo(r.ini, r.fim, d)) continue;
+      vinc.push({ tipo, r });
+    }
+  }
+  if (vinc.length) {
+    h += `<div class="card"><h2>NCM e NBS vinculados (${vinc.length})</h2><p class="sub">Regras vigentes em ${br(d)}. Exceções não aparecem nesta lista: use a consulta por NCM/NBS para conferi-las.</p>
+      <div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Código</th><th>Descrição (anexo)</th><th>Anexo</th><th>Vigência</th></tr></thead><tbody>
+      ${vinc.map(({ tipo, r }) => `<tr><td>${tipo}</td><td class="mono">${esc(fmtCod(tipo, r.cod))}</td><td>${esc(curto(descRegra(tipo, r), 220))}</td><td>${anexoTxt(r)}</td><td>${esc(vigencia(r.ini, r.fim))}</td></tr>`).join('')}
+      </tbody></table></div></div>`;
+  } else {
+    h += '<div class="alert a-info">Nenhum NCM ou NBS vinculado a este cClassTrib nesta data. Ele pode depender apenas da operação e não de um NCM ou NBS específico.</div>';
+  }
+  el.innerHTML = h;
+}
+
+function renderTabela() {
+  const d = dataRef();
+  const q = ($('#t-busca').value || '').trim().toLowerCase();
+  const tipoSel = $('#t-tipo').value;
+  const vistos = new Set(), linhas = [];
+  let futuras = 0;
+  for (const tipo of ['NCM', 'NBS']) {
+    if (tipoSel !== 'Todos' && tipoSel !== tipo) continue;
+    for (const r of listaRegras(tipo)) {
+      if (!cltrAtivo(r.cltr, d)) continue;
+      if (!ativo(r.ini, r.fim, d)) { if (r.ini > d) futuras++; continue; }
+      const cl = D.cltr[r.cltr];
+      const chave = tipo + '|' + r.cod + '|' + cl.cd;
+      if (vistos.has(chave)) continue;
+      vistos.add(chave);
+      const info = cbsDe(r.cltr, d);
+      if (estado.tcat !== 'todas' && info.cat !== estado.tcat) continue;
+      const dsc = descRegra(tipo, r);
+      if (q && !(r.cod + ' ' + cl.cd + ' ' + cl.desc + ' ' + dsc).toLowerCase().includes(q)) continue;
+      linhas.push({ tipo, r, cl, info, dsc });
+    }
+  }
+  linhas.sort((a, b) => a.tipo.localeCompare(b.tipo) || a.r.cod.localeCompare(b.r.cod) || a.cl.cd.localeCompare(b.cl.cd));
+  const mostra = linhas.slice(0, estado.tlim);
+  $('#t-corpo').innerHTML = mostra.map(({ tipo, r, cl, info, dsc }) => `<tr>
+    <td>${tipo}</td>
+    <td class="mono">${esc(fmtCod(tipo, r.cod))}</td>
+    <td>${esc(curto(dsc, 140))}</td>
+    <td><span class="mono">${esc(cl.cd)}</span><small>${esc(curto(cl.desc, 120))}</small></td>
+    <td>${badgeCBS(info)}</td>
+    <td>${esc(info.cst.cd)}</td>
+    <td>${anexoTxt(r)}</td>
+    <td>${esc(vigencia(r.ini, r.fim))}</td>
+  </tr>`).join('');
+  $('#t-info').textContent = `Mostrando ${mostra.length} de ${linhas.length} regras vigentes em ${br(d)}.` + (futuras ? ` ${futuras} regra(s) começam depois dessa data.` : '');
+  $('#t-mais').hidden = linhas.length <= estado.tlim;
+  $('#tab-sub').textContent = 'Cada linha é uma regra de anexo: o NCM ou NBS (ou o capítulo/posição) traz o cClassTrib e o tratamento da CBS.';
+}
+
+function renderCatalogo() {
+  const d = dataRef();
+  const q = ($('#c-busca').value || '').trim().toLowerCase();
+  const porCd = new Map();
+  for (const id of Object.keys(D.cltr)) {
+    const r = D.cltr[id];
+    if (!ativo(r.ini, r.fim, d) || porCd.has(r.cd)) continue;
+    porCd.set(r.cd, id);
+  }
+  let linhas = [...porCd.entries()].map(([cd, id]) => ({ cd, id, r: D.cltr[id], info: cbsDe(id, d) }));
+  linhas = linhas.filter((x) => (estado.ccat === 'todas' || x.info.cat === estado.ccat) && (!q || (x.cd + ' ' + x.r.desc).toLowerCase().includes(q)));
+  linhas.sort((a, b) => a.cd.localeCompare(b.cd));
+  const pctSig = (r, sig) => { const p = r.pct.find((x) => x[0] === sig && ativo(x[2], x[3], d)); return p ? `${numero(p[1])}%` : '—'; };
+  $('#c-corpo').innerHTML = linhas.map(({ cd, r, info }) => `<tr>
+    <td class="mono">${esc(cd)}</td>
+    <td>${esc(r.desc)}</td>
+    <td>${esc(info.cst.cd)}</td>
+    <td>${badgeCBS(info)}</td>
+    <td>${pctSig(r, 'IBSUF')} / ${pctSig(r, 'IBSMun')}</td>
+    <td>${esc(r.tipo || '—')}</td>
+    <td>${esc(r.nomen || '—')}</td>
+    <td>${esc(vigencia(r.ini, r.fim))}</td>
+  </tr>`).join('');
+  $('#cat-sub').textContent = `${linhas.length} cClassTrib vigentes em ${br(d)}.`;
+}
+
+function chips(id) {
+  const atual = id === '#t-cats' ? estado.tcat : estado.ccat;
+  $(id).innerHTML = CATS.map(([k, n]) => `<button class="chip" type="button" data-cat="${k}" aria-pressed="${k === atual}">${n}</button>`).join('');
+}
+
+function mostraAba(nome) {
+  for (const b of document.querySelectorAll('[data-tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === nome));
+  for (const s of ['consulta', 'tabela', 'catalogo', 'fontes']) $('#sec-' + s).hidden = s !== nome;
+}
+
+function rerender() {
+  renderCodigo(digitos($('#q-ncm').value));
+  renderCL(digitos($('#q-cl').value));
+  renderTabela();
+  renderCatalogo();
+}
+
+function init() {
+  $('#dia').value = D.meta.data_ref_padrao;
+  $('#pill-base').textContent = `Base oficial ${D.meta.versao_base} · ${br(D.meta.data_versao_base)}`;
+  $('#ex-ncm').innerHTML = [['10063021', 'arroz'], ['02013000', 'carne bovina'], ['22030000', 'cerveja']]
+    .map(([c, n]) => `<button type="button" data-ex="${c}">${c} · ${n}</button>`).join('');
+  $('#ex-cl').innerHTML = [['200003', 'alíquota zero'], ['200034', 'redução 60%'], ['000001', 'regra geral']]
+    .map(([c, n]) => `<button type="button" data-ex="${c}">${c} · ${n}</button>`).join('');
+  $('#kv-base').innerHTML = `
+    <div>Base oficial</div><div>${esc(D.meta.versao_base)} (${br(D.meta.data_versao_base)}): ${esc(D.meta.descricao_versao)}</div>
+    <div>Informe Técnico de referência</div><div>IT 2025.002 v1.71 (outubro/2026)</div>
+    <div>Regras NCM × cClassTrib</div><div>${D.ncm.length.toLocaleString('pt-BR')}</div>
+    <div>Regras NBS × cClassTrib</div><div>${D.nbs.length.toLocaleString('pt-BR')}</div>
+    <div>cClassTrib cadastrados</div><div>${Object.keys(D.cltr).length.toLocaleString('pt-BR')} (todas as versões)</div>
+    <div>Painel gerado em</div><div>${esc(D.meta.gerado_em)}</div>`;
+  chips('#t-cats');
+  chips('#c-cats');
+  rerender();
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  const tab = t.closest ? t.closest('[data-tab]') : null;
+  if (tab) { mostraAba(tab.dataset.tab); return; }
+  const ex = t.closest ? t.closest('[data-ex]') : null;
+  if (ex) {
+    const campo = ex.closest('.field').querySelector('input');
+    campo.value = ex.dataset.ex;
+    campo.dispatchEvent(new Event('input'));
+    return;
+  }
+  const cat = t.closest ? t.closest('[data-cat]') : null;
+  if (cat) {
+    if (cat.closest('#t-cats')) { estado.tcat = cat.dataset.cat; estado.tlim = 150; chips('#t-cats'); renderTabela(); }
+    else if (cat.closest('#c-cats')) { estado.ccat = cat.dataset.cat; chips('#c-cats'); renderCatalogo(); }
+    return;
+  }
+  if (t.id === 't-mais') { estado.tlim += 150; renderTabela(); }
+});
+$('#q-ncm').addEventListener('input', (e) => { e.target.value = digitos(e.target.value); renderCodigo(e.target.value); });
+$('#q-cl').addEventListener('input', (e) => { e.target.value = digitos(e.target.value); renderCL(e.target.value); });
+$('#dia').addEventListener('change', rerender);
+$('#t-busca').addEventListener('input', () => { estado.tlim = 150; renderTabela(); });
+$('#t-tipo').addEventListener('change', () => { estado.tlim = 150; renderTabela(); });
+$('#c-busca').addEventListener('input', renderCatalogo);
+
+// Aviso visível na própria página, em vez de erro no console
+function mostraFalha(msg) {
+  const aviso = document.createElement('div');
+  aviso.className = 'alert a-err';
+  aviso.setAttribute('role', 'alert');
+  aviso.innerHTML = '<b>Atenção.</b> ' + esc(msg);
+  (document.querySelector('main') || document.body).prepend(aviso);
+}
+
+try {
+  init();
+  if (D.meta.sem_dados) {
+    mostraFalha('este arquivo é o modelo do painel, sem os dados. Abra o link publicado ou gere o painel com o script atualizar_painel.py.');
+  }
+} catch (err) {
+  mostraFalha('ocorreu um erro ao montar o painel: ' + err.message + '.');
+  console.error(err);
+}
+</script>
+</body>
+</html>
