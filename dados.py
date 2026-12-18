@@ -32,6 +32,10 @@ REPO_TGZ = ("https://github.com/ReceitaFederal/calculadora-rtc-regime-regular/"
 DIR = Path(__file__).resolve().parent
 JSON_PATH = DIR / "dados_painel.json"
 CACHE = DIR / "cache"
+ARQ_ANEXOS = DIR / "anexos_oficiais.json"
+ARQ_FONTES = DIR / "fontes_oficiais.json"
+ARQ_ESTADO_FONTES = DIR / "fontes_estado.json"
+ARQ_ESTADO_BASE = CACHE / "estado_base.json"
 PRAGMA_FK = re.compile(r"^\s*PRAGMA\s+foreign_keys\s*=\s*(ON|OFF)\s*;\s*$", re.I | re.M)
 
 
@@ -185,53 +189,198 @@ def extrair_dados(con, data_ref):
     }
 
 
+
+def carregar_json(caminho, padrao):
+    return json.loads(caminho.read_text(encoding="utf-8")) if caminho.exists() else padrao
+
+
+def sha256_de_bytes(conteudo):
+    return hashlib.sha256(conteudo).hexdigest()
+
+
+# Ajustes oficiais dos anexos da LC 214/2025 (NBS e NCM), aplicados a cada atualização.
+ANEXOS_NBS = {"II", "III", "IX", "X", "XI"}
+
+
+def cltr_id_vigente(base, cd, dia):
+    for cid, r in base["cltr"].items():
+        if r["cd"] == cd and ativo_em(r["ini"], r["fim"], dia):
+            return cid
+    raise RuntimeError(f"cClassTrib {cd} não está vigente em {dia}")
+
+
+def ativo_em(ini, fim, dia):
+    return (not ini or ini <= dia) and (not fim or fim >= dia)
+
+
+def nome_oficial(con, tabela, col_cd, col_desc, col_fim, cod):
+    linha = con.execute(
+        f"SELECT {col_desc} FROM {tabela} WHERE {col_cd} = ? "
+        f"ORDER BY COALESCE({col_fim}, '9999-12-31') DESC LIMIT 1", (cod,)).fetchone()
+    return re.sub(r"^[\s\-–]+", "", limpa(linha[0]))[:250] if linha else ""
+
+
+def aplicar_ajustes(base, con):
+    aj = json.loads(ARQ_ANEXOS.read_text(encoding="utf-8"))
+    dia = aj["vigencia"]
+    proximo = -1
+    # 1) NBS: os vínculos dos anexos revisados passam a ser os códigos publicados na lei
+    antes = len(base["nbs"])
+    # só saem os vínculos ligados aos itens dos anexos revisados; as regras sem anexo (gerais) ficam
+    base["nbs"] = [r for r in base["nbs"] if r["anx"] not in ANEXOS_NBS]
+    nbs_removidos = antes - len(base["nbs"])
+    nbs_novos = 0
+    for it in aj["nbs_itens"]:
+        for cod in it["nbs"]:
+            for cd in it["cltr"]:
+                base["nbs"].append({"id": proximo, "cod": cod, "cltr": cltr_id_vigente(base, cd, dia),
+                                    "anx": it["anexo"], "item": it["item"], "txt": it["texto"][:400],
+                                    "ini": dia, "fim": None})
+                proximo -= 1
+                nbs_novos += 1
+    # 2) NCM: vinhaça (IX/35) e cClassTrib corretos para os produtos dos anexos X e XI
+    for it in aj["ncm_itens"]:
+        for cod in it["ncm"]:
+            for cd in it["cltr"]:
+                if any(r["cod"] == cod and r["anx"] == it["anexo"] and r["item"] == it["item"] for r in base["ncm"]):
+                    continue
+                base["ncm"].append({"id": proximo, "cod": cod, "cltr": cltr_id_vigente(base, cd, dia),
+                                    "anx": it["anexo"], "item": it["item"], "txt": it["texto"][:400],
+                                    "ini": dia, "fim": None})
+                proximo -= 1
+    # regras sem anexo que repetem um vínculo oficial (mesmo código e cClassTrib) saem, para não duplicar
+    oficiais = {(r["cod"], r["cltr"]) for r in base["nbs"] if r["anx"] in ANEXOS_NBS}
+    base["nbs"] = [r for r in base["nbs"] if r["anx"] != "" or (r["cod"], r["cltr"]) not in oficiais]
+    cid_x = cltr_id_vigente(base, "200039", dia)
+    cid_xi = cltr_id_vigente(base, "200043", dia)
+    cd_de = lambda cid: base["cltr"][cid]["cd"]
+    corrig_x = 0
+    for r in base["ncm"]:
+        if r["anx"] == "X" and cd_de(r["cltr"]) == "200038":
+            r["cltr"] = cid_x
+            corrig_x += 1
+    chaves_xi = {(r["cod"], r["item"]) for r in base["ncm"] if r["anx"] == "XI" and cd_de(r["cltr"]) == "200043"}
+    nova, retirados_xi, reatribuidos_xi = [], 0, 0
+    for r in base["ncm"]:
+        if r["anx"] == "XI" and cd_de(r["cltr"]) == "200044":  # 200044 vale só para serviços (art. 142, II)
+            if (r["cod"], r["item"]) in chaves_xi:
+                retirados_xi += 1
+                continue
+            r = dict(r, cltr=cid_xi)
+            reatribuidos_xi += 1
+        nova.append(r)
+    base["ncm"] = nova
+    # 3) descrições oficiais dos códigos que entraram no painel
+    for r in base["nbs"]:
+        if r["cod"] not in base["nbs_desc"]:
+            base["nbs_desc"][r["cod"]] = nome_oficial(con, "NBS", "NBS_CD", "NBS_DESCRICAO", "NBS_FIM_VIGENCIA", r["cod"]) or r["txt"][:250]
+    for r in base["ncm"]:
+        if r["cod"] not in base["ncm_desc"]:
+            base["ncm_desc"][r["cod"]] = nome_oficial(con, "NCM", "NCM_CD", "NCM_DESCRICAO", "NCM_FIM_VIGENCIA", r["cod"]) or r["txt"][:250]
+    base["meta"]["descricao_versao"] += " · Vínculos NBS dos anexos II, III, IX, X e XI conferidos com a LC 214/2025."
+    info = {"fonte": aj["fonte"], "vigencia": dia, "nbs_removidos": nbs_removidos, "nbs_novos": nbs_novos,
+            "ncm_x_corrigidos": corrig_x, "ncm_xi_retirados": retirados_xi, "ncm_xi_reatribuidos": reatribuidos_xi}
+    base["meta"]["ajustes"] = info
+    return info
+
+
+# Fontes oficiais: verificação pelo conteúdo publicado em cada endereço.
+def listar_fontes():
+    fontes = carregar_json(ARQ_FONTES, {"fontes": []})["fontes"]
+    estado = carregar_json(ARQ_ESTADO_FONTES, {})
+    saida = []
+    for f in fontes:
+        e = estado.get(f["id"], {})
+        saida.append({**f, "situacao": e.get("situacao", "ainda não verificada"),
+                      "verificado_em": e.get("verificado_em", "—"), "acessivel": e.get("acessivel")})
+    return saida
+
+
+def verificar_fontes(timeout=25):
+    fontes = carregar_json(ARQ_FONTES, {"fontes": []})["fontes"]
+    estado = carregar_json(ARQ_ESTADO_FONTES, {})
+    agora = dt.datetime.now().strftime("%d/%m/%Y %H:%M")
+    for f in fontes:
+        anterior = estado.get(f["id"], {})
+        try:
+            req = urllib.request.Request(f.get("verificar_em", f["url"]), headers={"User-Agent": "painel-cclasstrib/1.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                corpo = resp.read(8_000_000)
+            digest = sha256_de_bytes(corpo)
+            if "sha" not in anterior:
+                situacao = "primeira verificação (referência registrada)"
+            elif anterior["sha"] == digest:
+                situacao = "sem alteração"
+            else:
+                situacao = "alterada: conferir o conteúdo"
+            estado[f["id"]] = {"sha": digest, "situacao": situacao, "verificado_em": agora, "acessivel": True}
+        except Exception as erro:  # sem rede, página fora do ar, etc.
+            estado[f["id"]] = {**anterior, "situacao": "indisponível agora", "verificado_em": agora,
+                               "acessivel": False, "erro": str(erro)[:160]}
+    ARQ_ESTADO_FONTES.write_text(json.dumps(estado, ensure_ascii=False, indent=1), encoding="utf-8")
+    return listar_fontes()
+
+
 def atualizar(forcar=False, data_ref=None):
-    """Verifica a base oficial e regenera dados_painel.json se ela mudou.
+    """Atualiza a base oficial (repositório da Receita) e reaplica os ajustes dos anexos.
     Devolve (mudou, mensagem)."""
     CACHE.mkdir(parents=True, exist_ok=True)
     tgz = CACHE / "repo.tar.gz"
     baixar(tgz)
-    assinatura = sha256(tgz)
-    arq_assinatura = CACHE / "ultimo.sha256"
-    anterior = arq_assinatura.read_text(encoding="utf-8").strip() if arq_assinatura.exists() else ""
-    if assinatura == anterior and not forcar and JSON_PATH.exists():
-        return False, "Base oficial sem alterações desde a última verificação."
-
-    with tempfile.TemporaryDirectory() as tmp:
-        with tarfile.open(tgz) as t:
-            membros = [m for m in t.getmembers() if "/flyway/sql/" in m.name]
-            try:
-                t.extractall(tmp, members=membros, filter="data")
-            except TypeError:  # Python anterior ao 3.12 não tem o parâmetro filter
-                t.extractall(tmp, members=membros)
-        pastas = glob.glob(os.path.join(tmp, "*", "flyway", "sql"))
-        if not pastas:
-            raise RuntimeError("estrutura do repositório mudou: pasta flyway/sql não encontrada")
-        con, _ = construir_banco(pastas[0], str(CACHE / "rtc.db"))
-        base = extrair_dados(con, data_ref or dt.date.today().isoformat())
-        con.close()
-
+    sha_repo = sha256(tgz)
+    sha_ajustes = sha256(ARQ_ANEXOS)
+    sha_codigo = sha256(Path(__file__))
+    estado = carregar_json(ARQ_ESTADO_BASE, {})
+    reconstruir = forcar or not (CACHE / "rtc.db").exists() or sha_repo != estado.get("repo")
+    regerar = (reconstruir or not JSON_PATH.exists() or estado.get("ajustes") != sha_ajustes
+               or estado.get("codigo") != sha_codigo)
+    if not regerar:
+        return False, "Base oficial, ajustes e gerador sem alterações desde a última atualização."
+    if reconstruir:
+        with tempfile.TemporaryDirectory() as tmp:
+            with tarfile.open(tgz) as t:
+                membros = [m for m in t.getmembers() if "/flyway/sql/" in m.name]
+                try:
+                    t.extractall(tmp, members=membros, filter="data")
+                except TypeError:  # Python anterior ao 3.12 não tem o parâmetro filter
+                    t.extractall(tmp, members=membros)
+            pastas = glob.glob(os.path.join(tmp, "*", "flyway", "sql"))
+            if not pastas:
+                raise RuntimeError("estrutura do repositório mudou: pasta flyway/sql não encontrada")
+            con, _ = construir_banco(pastas[0], str(CACHE / "rtc.db"))
+    else:
+        con = sqlite3.connect(str(CACHE / "rtc.db"), isolation_level=None)
+    base = extrair_dados(con, data_ref or dt.date.today().isoformat())
+    info = aplicar_ajustes(base, con)
+    con.close()
     tmp_json = JSON_PATH.with_suffix(".json.tmp")
     with open(tmp_json, "w", encoding="utf-8") as f:
         json.dump(base, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp_json, JSON_PATH)
-    arq_assinatura.write_text(assinatura, encoding="utf-8")
+    ARQ_ESTADO_BASE.write_text(json.dumps({"repo": sha_repo, "ajustes": sha_ajustes, "codigo": sha_codigo,
+                                           "atualizado_em": dt.datetime.now().isoformat(timespec="minutes")},
+                                          ensure_ascii=False), encoding="utf-8")
     m = base["meta"]
-    return True, (f"Base atualizada: {m['versao_base']} ({m['data_versao_base']}), "
-                  f"{len(base['ncm'])} regras NCM, {len(base['nbs'])} regras NBS, "
-                  f"{len(base['cltr'])} cClassTrib.")
+    return True, (f"Base atualizada: {m['versao_base']} ({m['data_versao_base']}). "
+                  f"Ajustes LC 214: {info['nbs_novos']} vínculos NBS aplicados "
+                  f"({info['nbs_removidos']} antigos substituídos); NCM: {info['ncm_x_corrigidos']} do Anexo X "
+                  f"e {info['ncm_xi_retirados'] + info['ncm_xi_reatribuidos']} do Anexo XI corrigidos.")
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Atualiza dados_painel.json com a base oficial da Receita Federal.")
-    ap.add_argument("--forcar", action="store_true", help="reconstrói mesmo sem mudança na base")
+    ap = argparse.ArgumentParser(description="Atualiza a base oficial, os ajustes dos anexos e as fontes.")
+    ap.add_argument("--forcar", action="store_true", help="reconstrói a base mesmo sem mudança")
+    ap.add_argument("--so-fontes", action="store_true", help="apenas verifica as fontes oficiais")
     args = ap.parse_args()
     try:
-        _, mensagem = atualizar(forcar=args.forcar)
+        if not args.so_fontes:
+            _, mensagem = atualizar(forcar=args.forcar)
+            print(mensagem)
+        for f in verificar_fontes():
+            print(f"  {f['nome']}: {f['situacao']}")
     except Exception as erro:
         print(f"Falha na atualização: {erro}", file=sys.stderr)
         return 1
-    print(mensagem)
     return 0
 
 
