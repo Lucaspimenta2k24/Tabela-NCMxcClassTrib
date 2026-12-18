@@ -1,0 +1,1164 @@
+{
+ "fonte": "Lei Complementar 214/2025, anexos II, III, IX, X e XI (texto publicado pelo Senado Federal)",
+ "fonte_url": {
+  "II": "https://legis.senado.leg.br/norma/40180341/publicacao/40180894",
+  "III": "https://legis.senado.leg.br/norma/40180341/publicacao/40180900",
+  "IX": "https://legis.senado.leg.br/norma/40180341/publicacao/40180979",
+  "X": "https://legis.senado.leg.br/norma/40180341/publicacao/40180985",
+  "XI": "https://legis.senado.leg.br/norma/40180341/publicacao/40180991"
+ },
+ "vigencia": "2026-01-01",
+ "observacao": "Vínculos NBS dos anexos II, III, IX, X e XI iguais aos códigos publicados na lei. Itens sem código na lei (II/9, IX/34, X/49 a 54, XI/1.4 a 1.12 vetados ou pendentes) não têm vínculo NBS.",
+ "nbs_itens": [
+  {
+   "anexo": "II",
+   "item": "1",
+   "texto": "Ensino Infantil, inclusive creche e pré-escola",
+   "nbs": [
+    "122011"
+   ],
+   "cltr": [
+    "200028"
+   ]
+  },
+  {
+   "anexo": "II",
+   "item": "2",
+   "texto": "Ensino Fundamental",
+   "nbs": [
+    "122012000"
+   ],
+   "cltr": [
+    "200028"
+   ]
+  },
+  {
+   "anexo": "II",
+   "item": "3",
+   "texto": "Ensino Médio",
+   "nbs": [
+    "122013000"
+   ],
+   "cltr": [
+    "200028"
+   ]
+  },
+  {
+   "anexo": "II",
+   "item": "4",
+   "texto": "Ensino Técnico de Nível Médio",
+   "nbs": [
+    "122020000"
+   ],
+   "cltr": [
+    "200028"
+   ]
+  },
+  {
+   "anexo": "II",
+   "item": "5",
+   "texto": "Ensino para jovens e adultos destinado àqueles que não tiveram acesso ou continuidade de estudos no ensino fundamental e médio na idade própria",
+   "nbs": [
+    "12203"
+   ],
+   "cltr": [
+    "200028"
+   ]
+  },
+  {
+   "anexo": "II",
+   "item": "6",
+   "texto": "Ensino Superior, compreendidos os cursos e programas de graduação, pós-graduação, de extensão e cursos sequenciais",
+   "nbs": [
+    "12204"
+   ],
+   "cltr": [
+    "200028"
+   ]
+  },
+  {
+   "anexo": "II",
+   "item": "7",
+   "texto": "Ensino de sistemas linguísticos de natureza visomotora e de escrita tátil",
+   "nbs": [
+    "122051300"
+   ],
+   "cltr": [
+    "200028"
+   ]
+  },
+  {
+   "anexo": "II",
+   "item": "8",
+   "texto": "Ensino de línguas nativas de povos originários",
+   "nbs": [
+    "122051300"
+   ],
+   "cltr": [
+    "200028"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "1",
+   "texto": "Serviços cirúrgicos",
+   "nbs": [
+    "123011100"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "2",
+   "texto": "Serviços ginecológicos e obstétricos",
+   "nbs": [
+    "123011200"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "3",
+   "texto": "Serviços psiquiátricos",
+   "nbs": [
+    "123011300"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "4",
+   "texto": "Serviços prestados em Unidades de Terapia Intensiva",
+   "nbs": [
+    "123011400"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "5",
+   "texto": "Serviços de atendimento de urgência",
+   "nbs": [
+    "123011500"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "6",
+   "texto": "Serviços hospitalares não classificados em subposições anteriores",
+   "nbs": [
+    "123011900"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "7",
+   "texto": "Serviços de clínica médica",
+   "nbs": [
+    "123012100"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "8",
+   "texto": "Serviços médicos especializados",
+   "nbs": [
+    "123012200"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "9",
+   "texto": "Serviços odontológicos",
+   "nbs": [
+    "123012300"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "10",
+   "texto": "Serviços de enfermagem",
+   "nbs": [
+    "123019100"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "11",
+   "texto": "Serviços de fisioterapia",
+   "nbs": [
+    "123019200"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "12",
+   "texto": "Serviços laboratoriais",
+   "nbs": [
+    "123019300"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "13",
+   "texto": "Serviços de diagnóstico por imagem",
+   "nbs": [
+    "123019400"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "14",
+   "texto": "Serviços de bancos de material biológico humano",
+   "nbs": [
+    "123019500"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "15",
+   "texto": "Serviços de ambulância",
+   "nbs": [
+    "123019600"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "16",
+   "texto": "Serviços de assistência ao parto e pós-parto",
+   "nbs": [
+    "123019700"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "17",
+   "texto": "Serviços de psicologia",
+   "nbs": [
+    "123019800"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "18",
+   "texto": "Serviços de vigilância sanitária",
+   "nbs": [
+    "123019900"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "19",
+   "texto": "Serviços de epidemiologia",
+   "nbs": [
+    "123019900"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "20",
+   "texto": "Serviços de vacinação",
+   "nbs": [
+    "123019900"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "21",
+   "texto": "Serviços de fonoaudiologia",
+   "nbs": [
+    "123019900"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "22",
+   "texto": "Serviços de nutrição",
+   "nbs": [
+    "123019900"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "23",
+   "texto": "Serviços de optometria",
+   "nbs": [
+    "123019900"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "24",
+   "texto": "Serviços de instrumentação cirúrgica",
+   "nbs": [
+    "123019900"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "25",
+   "texto": "Serviços de biomedicina",
+   "nbs": [
+    "123019900"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "26",
+   "texto": "Serviços farmacêuticos",
+   "nbs": [
+    "123019900"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "27",
+   "texto": "Serviços de cuidado e assistência a idosos e pessoas com deficiência em unidades de acolhimento",
+   "nbs": [
+    "12302"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "28",
+   "texto": "Serviços domiciliares de apoio a pessoas adultas, idosas, crianças, adolescentes, pessoas com transtornos mentais e com deficiências",
+   "nbs": [
+    "123019900"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "29",
+   "texto": "Serviços de esterilização",
+   "nbs": [
+    "123019900"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "III",
+   "item": "30",
+   "texto": "Serviços funerários, de cremação e de embalsamamento",
+   "nbs": [
+    "126030000"
+   ],
+   "cltr": [
+    "200029"
+   ]
+  },
+  {
+   "anexo": "IX",
+   "item": "22",
+   "texto": "Serviços agronômicos",
+   "nbs": [
+    "114109000"
+   ],
+   "cltr": [
+    "200038"
+   ]
+  },
+  {
+   "anexo": "IX",
+   "item": "23",
+   "texto": "Serviços de técnico agrícola, agropecuário ou em agroecologia",
+   "nbs": [
+    "114109000"
+   ],
+   "cltr": [
+    "200038"
+   ]
+  },
+  {
+   "anexo": "IX",
+   "item": "24",
+   "texto": "Serviços veterinários para produção animal",
+   "nbs": [
+    "114052100",
+    "114052200",
+    "114059000"
+   ],
+   "cltr": [
+    "200038"
+   ]
+  },
+  {
+   "anexo": "IX",
+   "item": "25",
+   "texto": "Serviços de zootecnistas",
+   "nbs": [
+    "114109000"
+   ],
+   "cltr": [
+    "200038"
+   ]
+  },
+  {
+   "anexo": "IX",
+   "item": "26",
+   "texto": "Serviços de inseminação e fertilização de animais de criação",
+   "nbs": [
+    "114052200"
+   ],
+   "cltr": [
+    "200038"
+   ]
+  },
+  {
+   "anexo": "IX",
+   "item": "27",
+   "texto": "Serviços de engenharia florestal",
+   "nbs": [
+    "114031000"
+   ],
+   "cltr": [
+    "200038"
+   ]
+  },
+  {
+   "anexo": "IX",
+   "item": "28",
+   "texto": "Serviços de pulverização e controle de pragas",
+   "nbs": [
+    "119011000"
+   ],
+   "cltr": [
+    "200038"
+   ]
+  },
+  {
+   "anexo": "IX",
+   "item": "29",
+   "texto": "Serviços de semeadura, adubação, inclusive mistura de adubos, reparação de solo, plantio e colheita",
+   "nbs": [
+    "119011000"
+   ],
+   "cltr": [
+    "200038"
+   ]
+  },
+  {
+   "anexo": "IX",
+   "item": "30",
+   "texto": "Serviços de projetos para irrigação e fertirrigação",
+   "nbs": [
+    "114032900"
+   ],
+   "cltr": [
+    "200038"
+   ]
+  },
+  {
+   "anexo": "IX",
+   "item": "31",
+   "texto": "Serviços de análise laboratorial de solos, sementes e outros materiais propagativos, fitossanitários, água de produção, bromatologia e sanidade animal",
+   "nbs": [
+    "114044100"
+   ],
+   "cltr": [
+    "200038"
+   ]
+  },
+  {
+   "anexo": "IX",
+   "item": "32",
+   "texto": "Licenciamento de direitos sobre cultivares",
+   "nbs": [
+    "111051000"
+   ],
+   "cltr": [
+    "200038"
+   ]
+  },
+  {
+   "anexo": "IX",
+   "item": "33",
+   "texto": "Cessão definitiva de direitos sobre cultivares",
+   "nbs": [
+    "111091000"
+   ],
+   "cltr": [
+    "200038"
+   ]
+  },
+  {
+   "anexo": "IX",
+   "item": "34",
+   "texto": "Melhoramento genético de animais e plantas e biotecnologia, inclusive seus royalties",
+   "nbs": [],
+   "cltr": [
+    "200038"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "1",
+   "texto": "Licenciamento de direitos de autor e de direitos conexos",
+   "nbs": [
+    "11103"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "2",
+   "texto": "Licenciamento de direitos de obras literárias",
+   "nbs": [
+    "111031000"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "3",
+   "texto": "Licenciamento de direitos de autor de obras cinematográficas",
+   "nbs": [
+    "111033100"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "4",
+   "texto": "Licenciamento de direitos de autor de obras jornalísticas",
+   "nbs": [
+    "111033200"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "5",
+   "texto": "Licenciamento de direitos conexos de artistas intérpretes ou executantes em obras audiovisuais",
+   "nbs": [
+    "111033400"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "6",
+   "texto": "Licenciamento de direitos conexos de produtores de obras audiovisuais",
+   "nbs": [
+    "111033500"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "7",
+   "texto": "Licenciamento de direitos de obras audiovisuais destinadas à televisão",
+   "nbs": [
+    "1110336"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "8",
+   "texto": "Licenciamento de direitos de obras musicais e fonogramas",
+   "nbs": [
+    "111034"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "9",
+   "texto": "Cessão temporária de direitos de obras literárias",
+   "nbs": [
+    "111061000"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "10",
+   "texto": "Cessão temporária de direitos de autor de obras cinematográficas",
+   "nbs": [
+    "111063100"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "11",
+   "texto": "Cessão temporária de direitos de autor de obras jornalísticas",
+   "nbs": [
+    "111063200"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "12",
+   "texto": "Cessão temporária de direitos conexos de artistas intérpretes ou executantes em obras audiovisuais",
+   "nbs": [
+    "111063400"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "13",
+   "texto": "Cessão temporária de direitos conexos de produtores de obras audiovisuais",
+   "nbs": [
+    "111063500"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "14",
+   "texto": "Cessão temporária de direitos de obras audiovisuais destinadas à televisão",
+   "nbs": [
+    "1110636"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "15",
+   "texto": "Cessão temporária de direitos de obras musicais e fonogramas",
+   "nbs": [
+    "111064"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "16",
+   "texto": "Cessão definitiva de direitos de obras literárias",
+   "nbs": [
+    "111071000"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "17",
+   "texto": "Cessão definitiva de direitos de obras cinematográficas",
+   "nbs": [
+    "111073100"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "18",
+   "texto": "Cessão definitiva de direitos de obras jornalísticas",
+   "nbs": [
+    "111073200"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "19",
+   "texto": "Cessão definitiva de direitos de obras musicais e fonogramas",
+   "nbs": [
+    "111074000"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "20",
+   "texto": "Serviços de agências de notícias para jornais e periódicos",
+   "nbs": [
+    "117041000"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "21",
+   "texto": "Serviços de agências de notícias para mídia audiovisual",
+   "nbs": [
+    "117042000"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "22",
+   "texto": "Serviços de assistência e organização de convenções, feiras de negócios, exposições e outros eventos",
+   "nbs": [
+    "118066"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "23",
+   "texto": "Serviços de gravação de som em estúdio destinados diretamente às produções nacionais artísticas, culturais e audiovisuais",
+   "nbs": [
+    "125011100"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "24",
+   "texto": "Serviços de gravação de som ao vivo destinados diretamente às produções nacionais artísticas, culturais e audiovisuais",
+   "nbs": [
+    "125011200"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "25",
+   "texto": "Serviços de produção de programas de televisão, videoteipes e filmes",
+   "nbs": [
+    "125012100"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "26",
+   "texto": "Serviços de produção de programas de rádio",
+   "nbs": [
+    "125012200"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "27",
+   "texto": "Serviços de edição de obras audiovisuais destinados diretamente às produções nacionais artísticas, culturais e audiovisuais",
+   "nbs": [
+    "125013100"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "28",
+   "texto": "Serviços de duplicação e transferência de obras audiovisuais destinados diretamente às produções nacionais artísticas, culturais e audiovisuais",
+   "nbs": [
+    "125013200"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "29",
+   "texto": "Serviços de correção de cor e restauração digital de obras audiovisuais destinados diretamente às produções nacionais artísticas, culturais e audiovisuais",
+   "nbs": [
+    "125013300"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "30",
+   "texto": "Serviços de efeitos visuais em obras audiovisuais destinados diretamente às produções nacionais artísticas, culturais e audiovisuais",
+   "nbs": [
+    "125013400"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "31",
+   "texto": "Serviços de animação destinados diretamente às produções nacionais artísticas, culturais e audiovisuais",
+   "nbs": [
+    "125013500"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "32",
+   "texto": "Serviços de legendas, títulos e dublagem em obras audiovisuais destinados diretamente às produções nacionais artísticas, culturais e audiovisuais",
+   "nbs": [
+    "125013600"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "33",
+   "texto": "Serviços de projeto e edição de som em obras audiovisuais destinados diretamente às produções nacionais artísticas, culturais e audiovisuais",
+   "nbs": [
+    "125013700"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "34",
+   "texto": "Serviços de projeção de filmes",
+   "nbs": [
+    "125015000"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "35",
+   "texto": "Serviços de produção audiovisual, de apoio e relacionados não classificados em subposições anteriores",
+   "nbs": [
+    "125019000"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "36",
+   "texto": "Serviços de organização e promoção de atuações artísticas ao vivo",
+   "nbs": [
+    "125021000"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "37",
+   "texto": "Serviços de produção e apresentação de atuações artísticas ao vivo, inclusive os ingressos relativos a estes serviços",
+   "nbs": [
+    "125022000"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "38",
+   "texto": "Serviços de atuação artística",
+   "nbs": [
+    "125031000"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "39",
+   "texto": "Serviços de autores, compositores, escultores, pintores e outros artistas, exceto os de atuação artística",
+   "nbs": [
+    "125032000"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "40",
+   "texto": "Serviços de museus, inclusive serviços relativos a mostras e coleções de arte",
+   "nbs": [
+    "125041100"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "41",
+   "texto": "Serviços de reservas de ingressos para eventos de produções nacionais artísticas, culturais e audiovisuais",
+   "nbs": [
+    "118053200"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "46",
+   "texto": "Licenciamento de direitos conexos de artistas intérpretes ou executantes",
+   "nbs": [
+    "111034200"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "47",
+   "texto": "Cessão temporária de direitos de autor e de direitos conexos",
+   "nbs": [
+    "11106"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "48",
+   "texto": "Cessão temporária de direitos conexos de artistas intérpretes ou executantes",
+   "nbs": [
+    "111064200"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "55",
+   "texto": "Serviços de sonorização, iluminação, figurino, videografia e cenografia para atuações artísticas ao vivo, destinados às produções de que trata o art. 139 desta Lei Complementar",
+   "nbs": [
+    "125023000"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "56",
+   "texto": "Serviços de locação, montagem e desmontagem de palcos, destinados às produções de que trata o art. 139 desta Lei Complementar",
+   "nbs": [
+    "101057000"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "X",
+   "item": "57",
+   "texto": "Serviços de apresentação e promoção de atuações artísticas, inclusive gestão de espaços destinados a apresentações de exposições de artes cênicas, espetáculos e demais produções de que trata o art. 139 desta Lei Complementar",
+   "nbs": [
+    "125029000"
+   ],
+   "cltr": [
+    "200039"
+   ]
+  },
+  {
+   "anexo": "XI",
+   "item": "1.1",
+   "texto": "Segurança em Tecnologia da Informação (TI)",
+   "nbs": [
+    "115012000"
+   ],
+   "cltr": [
+    "200043",
+    "200044"
+   ]
+  },
+  {
+   "anexo": "XI",
+   "item": "1.2",
+   "texto": "Serviços de projeto e desenvolvimento de aplicativos e programas em Tecnologia da Informação (TI) não classificados em subposições anteriores",
+   "nbs": [
+    "115029000"
+   ],
+   "cltr": [
+    "200043",
+    "200044"
+   ]
+  },
+  {
+   "anexo": "XI",
+   "item": "1.3",
+   "texto": "Serviços de Tecnologia da Informação (TI) não classificados em subposições anteriores",
+   "nbs": [
+    "115100000"
+   ],
+   "cltr": [
+    "200043",
+    "200044"
+   ]
+  },
+  {
+   "anexo": "XI",
+   "item": "1.13",
+   "texto": "Serviços de manutenção e reparação de veículos militares para uso pela segurança nacional",
+   "nbs": [
+    "120013500"
+   ],
+   "cltr": [
+    "200043"
+   ]
+  },
+  {
+   "anexo": "XI",
+   "item": "1.14",
+   "texto": "Serviços de manutenção e reparação de equipamentos militares para uso pela segurança nacional",
+   "nbs": [
+    "120018300"
+   ],
+   "cltr": [
+    "200043"
+   ]
+  }
+ ],
+ "ncm_itens": [
+  {
+   "anexo": "IX",
+   "item": "35",
+   "texto": "Vinhaça",
+   "ncm": [
+    "23033000",
+    "23032000"
+   ],
+   "cltr": [
+    "200038"
+   ]
+  }
+ ]
+}

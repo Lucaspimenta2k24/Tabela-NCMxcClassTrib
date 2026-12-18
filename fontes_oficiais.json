@@ -1,0 +1,59 @@
+{
+  "fontes": [
+    {
+      "id": "lc214_anexo_ii",
+      "nome": "LC 214/2025 · Anexo II (educação): NBS",
+      "url": "https://legis.senado.leg.br/norma/40180341/publicacao/40180894",
+      "uso": "Códigos NBS dos serviços de educação"
+    },
+    {
+      "id": "lc214_anexo_iii",
+      "nome": "LC 214/2025 · Anexo III (saúde): NBS",
+      "url": "https://legis.senado.leg.br/norma/40180341/publicacao/40180900",
+      "uso": "Códigos NBS dos serviços de saúde"
+    },
+    {
+      "id": "lc214_anexo_ix",
+      "nome": "LC 214/2025 · Anexo IX (insumos agropecuários): NBS e NCM",
+      "url": "https://legis.senado.leg.br/norma/40180341/publicacao/40180979",
+      "uso": "Códigos NBS e NCM dos insumos e serviços agropecuários"
+    },
+    {
+      "id": "lc214_anexo_x",
+      "nome": "LC 214/2025 · Anexo X (produções artísticas e culturais): NBS e NCM",
+      "url": "https://legis.senado.leg.br/norma/40180341/publicacao/40180985",
+      "uso": "Códigos NBS e NCM das produções culturais"
+    },
+    {
+      "id": "lc214_anexo_xi",
+      "nome": "LC 214/2025 · Anexo XI (soberania e segurança): NBS e NCM",
+      "url": "https://legis.senado.leg.br/norma/40180341/publicacao/40180991",
+      "uso": "Códigos NBS e NCM da soberania e segurança nacional"
+    },
+    {
+      "id": "dfe_cclasstrib",
+      "nome": "Tabela oficial de cClassTrib e CST (Portal DF-e, SVRS)",
+      "url": "https://dfe-portal.svrs.rs.gov.br/DFE/TabelaClassificacaoTributaria",
+      "uso": "Códigos cClassTrib e CST"
+    },
+    {
+      "id": "portal_reforma",
+      "nome": "Portal da Reforma Tributária do Consumo (Calculadora de Tributos)",
+      "url": "https://consumo.tributos.gov.br",
+      "uso": "Calculadora oficial de tributos"
+    },
+    {
+      "id": "planalto_lc214",
+      "nome": "Lei Complementar 214/2025 (Planalto)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+      "uso": "Texto da lei"
+    },
+    {
+      "id": "repo_calculadora",
+      "nome": "Código-fonte oficial da calculadora (GitHub da Receita)",
+      "url": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular",
+      "uso": "Base de dados usada pelo painel",
+      "verificar_em": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular/archive/refs/heads/master.tar.gz"
+    }
+  ]
+}
