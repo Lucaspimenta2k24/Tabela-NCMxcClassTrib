@@ -609,44 +609,47 @@ with aba_fontes:
     esquerda, direita = st.columns(2, gap="medium")
     with esquerda:
         with st.container(key="vid_fontes"):
-            st.html(
-                '<h2>Fontes oficiais</h2><p class="sub">Confira sempre nas fontes oficiais antes de emitir a nota.</p>'
-                '<ul class="links">'
-                '<li><b>Tabela de classificação tributária (cClassTrib e CST)</b><a href="https://consumo.tributos.gov.br/'
-                'servico/calcular-tributos-consumo/calculadora/classificacoestributarias" target="_blank" rel="noopener">'
-                'consumo.tributos.gov.br · Receita Federal</a></li>'
-                '<li><b>Tabela online nos portais de DF-e (SVRS)</b><a href="https://dfe-portal.svrs.rs.gov.br/DFE/'
-                'TabelaClassificacaoTributaria" target="_blank" rel="noopener">dfe-portal.svrs.rs.gov.br</a></li>'
-                '<li><b>Informe Técnico IT 2025.002</b><span class="muted">Portal Nacional da NF-e · aba Documentos · '
-                'opção Diversos</span></li>'
-                '<li><b>Código-fonte oficial da calculadora</b><a href="https://github.com/ReceitaFederal/'
-                'calculadora-rtc-regime-regular" target="_blank" rel="noopener">github.com/ReceitaFederal/'
-                'calculadora-rtc-regime-regular</a></li>'
-                '<li><b>Lei Complementar 214/2025</b><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" '
-                'target="_blank" rel="noopener">planalto.gov.br</a></li></ul>')
+            itens = []
+            for f in dados.listar_fontes():
+                itens.append(
+                    f'<li><b>{esc(f["nome"])}</b>'
+                    f'<a href="{esc(f["url"])}" target="_blank" rel="noopener">{esc(f["url"].replace("https://", ""))}</a>'
+                    f'<span class="muted">Situação: {esc(f.get("situacao", "—"))} · verificada em {esc(f.get("verificado_em", "—"))}</span></li>')
+            itens.append('<li><b>Informe Técnico IT 2025.002</b><span class="muted">Portal Nacional da NF-e · '
+                         'aba Documentos · opção Diversos</span></li>')
+            st.html('<h2>Fontes oficiais</h2><p class="sub">Confira sempre nas fontes oficiais antes de emitir a nota. '
+                    'A situação mostra o último conteúdo verificado em cada endereço.</p>'
+                    '<ul class="links">' + "".join(itens) + '</ul>')
     with direita:
         with st.container(key="vid_base"):
+            aj = META.get("ajustes") or {}
+            linha_aj = (f'<div>Ajustes dos anexos</div><div>{aj.get("nbs_novos", 0)} vínculos NBS conferidos com a LC 214/2025 '
+                        f'(anexos II, III, IX, X e XI). Fonte: texto publicado pelo Senado Federal.</div>') if aj else ""
             st.html(
                 '<h2>Base deste painel</h2><div class="kv">'
                 f'<div>Base oficial</div><div>{esc(META["versao_base"])} ({esc(br(META["data_versao_base"]))}): '
                 f'{esc(META["descricao_versao"])}</div>'
+                + linha_aj +
                 '<div>Informe Técnico de referência</div><div>IT 2025.002 v1.71 (outubro/2026)</div>'
                 f'<div>Regras NCM × cClassTrib</div><div>{len(BASE["regras"]["NCM"]):,}</div>'
                 f'<div>Regras NBS × cClassTrib</div><div>{len(BASE["regras"]["NBS"]):,}</div>'
                 f'<div>cClassTrib cadastrados</div><div>{len(CLTR)} (todas as versões)</div>'
                 f'<div>Painel gerado em</div><div>{esc(META["gerado_em"])}</div></div>'
-                '<h2 class="mt">Como manter atualizado</h2><p class="sub">Este painel é um retrato da base oficial no '
-                'momento em que foi gerado. Ele não se atualiza sozinho. Rode <b>python dados.py</b> uma vez por dia '
-                '(cron, Agendador de Tarefas ou GitHub Actions) ou use o botão abaixo. O app recarrega o arquivo sozinho.</p>')
-            if st.button("Verificar atualização da base oficial", key="btn_atualizar", type="primary"):
-                with st.spinner("Consultando o repositório oficial da Receita Federal..."):
+                '<h2 class="mt">Atualização</h2><p class="sub">O botão baixa o repositório oficial da Receita, reaplica os '
+                'ajustes dos anexos da LC 214/2025 e verifica o conteúdo de cada fonte oficial. Para atualizar sozinho, '
+                'rode <b>python dados.py</b> todo dia (cron, Agendador de Tarefas ou GitHub Actions).</p>')
+            if st.button("Atualizar base oficial e verificar fontes", key="btn_atualizar", type="primary"):
+                with st.spinner("Consultando o repositório oficial da Receita e as fontes oficiais..."):
                     try:
-                        mudou, mensagem = dados.atualizar()
+                        _, mensagem = dados.atualizar()
                     except Exception as erro:  # sem rede, por exemplo
-                        mudou, mensagem = False, f"Não foi possível atualizar agora: {erro}"
+                        mensagem = f"Não foi possível atualizar a base agora: {erro}"
+                    try:
+                        dados.verificar_fontes()
+                    except Exception as erro:
+                        mensagem += f" Fontes oficiais: {erro}"
                 st.session_state["aviso_atualizacao"] = mensagem
-                if mudou:
-                    st.rerun()
+                st.rerun()
             if "aviso_atualizacao" in st.session_state:
                 st.html(alerta("info", esc(st.session_state.pop("aviso_atualizacao"))))
 
